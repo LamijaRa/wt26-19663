@@ -1,0 +1,17 @@
+{
+  "name": "lv08-pug-sesije",
+  "version": "1.0.0",
+  "description": "WT - Laboratorijska vjezba 8: PUG, AJAX sesije",
+  "private": true,
+  "scripts": {
+    "primjer1": "node Primjer1/primjer1.js",
+    "primjer2": "node Primjer2/primjer2.js",
+    "z3": "node Z3/server.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "pug": "^3.0.3"
+  }
+}

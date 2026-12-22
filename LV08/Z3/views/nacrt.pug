@@ -1,0 +1,32 @@
+//- Šablon za Zadatak 3: forma za nacrt. Podaci (kategorije) dolaze iz res.render u server.js.
+doctype html
+html(lang="bs")
+  head
+    meta(charset="UTF-8")
+    title Nacrt prijedloga aktivnosti
+    style.
+      .uspjeh { color: green; }
+      .greska { color: red; }
+  body
+    h1 Prijedlog aktivnosti – nacrt
+    form#forma
+      p
+        label(for="naslov") Naslov:
+        br
+        input#naslov(type="text", name="naslov", size="40")
+      p
+        label(for="opis") Kratak opis:
+        br
+        textarea#opis(name="opis", rows="4", cols="40")
+      p
+        label(for="kategorija") Kategorija:
+        br
+        select#kategorija(name="kategorija")
+          option(value="") -- izaberite --
+          each k in kategorije
+            option(value=k)= k
+      button#sacuvaj(type="button") Sačuvaj
+      |  
+      button#obrisi(type="button") Obriši nacrt
+    p#poruka
+    script(src="/nacrt.js")
