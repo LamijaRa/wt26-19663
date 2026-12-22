@@ -1,0 +1,14 @@
+{
+  "name": "lv07-ajax",
+  "version": "1.0.0",
+  "description": "WT - Laboratorijska vjezba 7 (2. dio): AJAX",
+  "private": true,
+  "scripts": {
+    "z1": "node Z1/server.js",
+    "z2": "node Z2/server.js",
+    "z3": "node Z3/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

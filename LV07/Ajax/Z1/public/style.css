@@ -1,0 +1,19 @@
+
+        #okvir {
+            width: 600px;
+            border: 1px solid #999;
+        }
+        #meni {
+            padding: 6px 8px;
+            border-bottom: 1px solid #999;
+        }
+        #meni a {
+            margin-right: 10px;
+        }
+        #meni a.aktivna {
+            font-weight: bold;
+        }
+        #sadrzaj {
+            padding: 8px;
+            text-align: justify;
+        }

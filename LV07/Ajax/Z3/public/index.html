@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Pretraga kataloga - AJAX</title>
+</head>
+<body>
+    <h1>Pretraga kataloga</h1>
+
+    <label for="naziv">Naziv:</label>
+    <input type="text" id="naziv" placeholder="dio naziva">
+
+    <label for="kategorija">Kategorija:</label>
+    <select id="kategorija">
+        <option value="sve">Sve</option>
+        <option value="voce">Voće</option>
+        <option value="povrce">Povrće</option>
+        <option value="pice">Piće</option>
+    </select>
+
+    <button id="trazi">Traži</button>
+
+    <div id="rezultati"></div>
+
+    <script>
+        document.getElementById('trazi').addEventListener('click', function () {
+            const naziv = document.getElementById('naziv').value.trim();
+            const kategorija = document.getElementById('kategorija').value;
+            const prikaz = document.getElementById('rezultati');
+
+            prikaz.textContent = 'Učitavanje...';
+
+            const ajax = new XMLHttpRequest();
+
+            ajax.onreadystatechange = function () {
+                if (ajax.readyState !== 4) return;
+
+                if (ajax.status !== 200) {
+                    prikaz.textContent = 'Greška pri pretrazi (status ' + ajax.status + ').';
+                    return;
+                }
+
+                const lista = JSON.parse(ajax.responseText);
+
+                if (lista.length === 0) {
+                    prikaz.textContent = 'Nema pronađenih rezultata.';
+                    return;
+                }
+
+                prikaz.innerHTML = '';
+                const ul = document.createElement('ul');
+                for (const zapis of lista) {
+                    const li = document.createElement('li');
+                    li.textContent = zapis.naziv + ' (' + zapis.kategorija + ')';
+                    ul.appendChild(li);
+                }
+                prikaz.appendChild(ul);
+            };
+
+            const url = '/pretraga?naziv=' + encodeURIComponent(naziv) +
+                        '&kategorija=' + encodeURIComponent(kategorija);
+            ajax.open('GET', url, true);
+            ajax.send();
+        });
+    </script>
+</body>
+</html>

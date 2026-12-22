@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Stanje sala - AJAX</title>
+    <style>
+        .resurs { border: 1px solid #999; padding: 8px; margin: 8px 0; width: 300px; }
+        .greska { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Stanje sala</h1>
+
+    <div class="resurs">
+        <h3>Sala A</h3>
+        <div id="status-a">Kliknite na dugme za osvježavanje.</div>
+    </div>
+
+    <div class="resurs">
+        <h3>Sala B</h3>
+        <div id="status-b">Kliknite na dugme za osvježavanje.</div>
+    </div>
+
+    <button id="osvjezi">Osvježi</button>
+
+    <script>
+        const dugme = document.getElementById('osvjezi');
+
+        dugme.addEventListener('click', function () {
+            dugme.disabled = true;
+
+            let zavrseno = 0;
+            function jedanZavrsen() {
+                zavrseno++;
+                if (zavrseno === 2) {
+                    dugme.disabled = false;  
+                }
+            }
+
+            ucitajResurs('/sala-a', 'status-a', jedanZavrsen);
+            ucitajResurs('/sala-b', 'status-b', jedanZavrsen);
+        });
+
+        function ucitajResurs(url, idElementa, kadZavrsi) {
+            const prikaz = document.getElementById(idElementa);
+            prikaz.className = '';
+            prikaz.textContent = 'Učitavanje...';
+
+            const ajax = new XMLHttpRequest();
+
+            ajax.onreadystatechange = function () {
+                if (ajax.readyState !== 4) return;   
+
+                if (ajax.status === 200) {
+                    const podaci = JSON.parse(ajax.responseText);
+                    prikaz.textContent = podaci.naziv + ': ' + podaci.slobodnaMjesta + ' slobodnih mjesta';
+                } else {
+                    prikaz.className = 'greska';
+                    prikaz.textContent = 'Greška pri učitavanju (status ' + ajax.status + ')';
+                }
+
+                kadZavrsi();   
+            };
+            ajax.open('GET', url, true);
+            ajax.send();
+        }
+    </script>
+</body>
+</html>

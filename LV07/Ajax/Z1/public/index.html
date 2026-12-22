@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Kartice - AJAX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="okvir">
+        <div id="meni">
+            <a href="stranica1.html" onclick="return ucitaj('stranica1.html', this)">Stranica 1</a>
+            <a href="stranica2.html" onclick="return ucitaj('stranica2.html', this)">Stranica 2</a>
+            <a href="stranica3.html" onclick="return ucitaj('stranica3.html', this)">Stranica 3</a>
+        </div>
+        <div id="sadrzaj">Kliknite na jednu od stranica.</div>
+    </div>
+
+    <script>
+        function ucitaj(datoteka, link) {
+            let ajax = new XMLHttpRequest();
+
+            ajax.onreadystatechange = function () {
+                if (ajax.readyState == 4 && ajax.status == 200) {
+                    document.getElementById('sadrzaj').innerHTML = ajax.responseText;
+                }
+                else if (ajax.readyState == 4) {
+                    document.getElementById('sadrzaj').innerHTML = 'Greška ' + ajax.status + ': stranica nije učitana.';
+                }
+            };
+
+            ajax.open('GET', datoteka, true);
+            ajax.send();
+
+            // označi aktivnu karticu
+            let linkovi = document.querySelectorAll('#meni a');
+            for (let l of linkovi) {
+                l.classList.remove('aktivna');
+            }
+            link.classList.add('aktivna');
+
+            // spriječi da link otvori novu stranicu (nema reloada)
+            return false;
+        }
+    </script>
+</body>
+</html>
