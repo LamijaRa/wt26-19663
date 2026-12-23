@@ -31,14 +31,14 @@
             ajax.open('GET', datoteka, true);
             ajax.send();
 
-            // označi aktivnu karticu
+           
             let linkovi = document.querySelectorAll('#meni a');
             for (let l of linkovi) {
                 l.classList.remove('aktivna');
             }
             link.classList.add('aktivna');
 
-            // spriječi da link otvori novu stranicu (nema reloada)
+           
             return false;
         }
     </script>

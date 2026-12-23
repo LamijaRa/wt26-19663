@@ -1,3 +1,22 @@
+/*
+ * LV7 (Express) – ZADATAK 2: Ponude i redoslijed ruta
+ *
+ * ŠTA JE TRAŽENO (redom):
+ *  1. Najmanje 4 ponude (id, naziv, cijena) u aplikaciji.
+ *  2. GET /ponude/:id -> vraća jednu ponudu; ako ne postoji -> 404.
+ *  3. GET /ponude/izvjestaj -> ukupan broj ponuda i ukupna vrijednost.
+ *  4. Prvo napisati :id rutu PRIJE izvještaja, testirati /ponude/izvjestaj i objasniti
+ *     zašto Express "izvjestaj" tumači kao id (prva ruta koja se poklopi pobjeđuje).
+ *  5. Ispraviti: redoslijedom ruta (urađeno: izvještaj je iznad :id)
+ *     ILI promjenom putanje izvještaja (npr. /izvjestaj/ponude) – drugo samo objasniti.
+ *  6. /ponude/:id mora i dalje raditi.
+ *
+ * POKRETANJE (iz foldera LV07):
+ *  node Z2/script.js  ->  http://localhost:8080/ponude/1
+ *                         http://localhost:8080/ponude/izvjestaj
+ *                         http://localhost:8080/ponude/99   (404)
+ */
+
 const express = require('express');
 const app = express();
 

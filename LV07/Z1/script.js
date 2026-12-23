@@ -1,3 +1,21 @@
+/*
+ * LV7 (Express) – ZADATAK 1: Imenik (forma + HTML tabela)
+ *
+ * ŠTA JE TRAŽENO (redom):
+ *  1. GET /unos -> prikazati formu sa poljima: ime, prezime, adresa, broj_telefona.
+ *  2. Forma se šalje (submit) kao POST zahtjev na localhost:8080 (ruta /).
+ *  3. POST / -> novi red dodati u imenik.txt (CSV: ime,prezime,adresa,telefon).
+ *  4. Odgovor na POST je HTML tabela sa SVIM zapisima iz imenika.
+ *  5. Formu vratiti sa res.sendFile (forma.html).
+ *
+ * TOK:
+ *  GET  /unos -> sendFile(forma.html)
+ *  POST /     -> req.body -> appendFile -> (tek onda) readFile -> HTML tabela -> res.send
+ *
+ * POKRETANJE (iz foldera LV07, prvi put npm install):
+ *  node Z1/script.js  ->  http://localhost:8080/unos   (na "/" piše "Cannot GET /", to je normalno)
+ */
+
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
